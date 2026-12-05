@@ -55,5 +55,6 @@
             </tr>
         </c:forEach>
     </table>
+    <p><a href="${pageContext.request.contextPath}/admin/articles">Articles</a></p>
 </body>
 </html>

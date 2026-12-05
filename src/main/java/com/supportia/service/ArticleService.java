@@ -1,0 +1,79 @@
+package com.supportia.service;
+
+import com.supportia.model.Article;
+import com.supportia.model.MotCle;
+import com.supportia.repository.ArticleRepository;
+import com.supportia.repository.MotCleRepository;
+import jakarta.ejb.EJB;
+import jakarta.ejb.Stateless;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+@Stateless
+public class ArticleService {
+
+    private static final Validator VALIDATOR =
+            Validation.buildDefaultValidatorFactory().getValidator();
+
+    @EJB
+    private ArticleRepository articleRepository;
+
+    @EJB
+    private MotCleRepository motCleRepository;
+
+    public List<Article> lister(String recherche) {
+        return articleRepository.rechercher(recherche);
+    }
+
+    public Article trouver(Long id) {
+        Article article = articleRepository.findById(id);
+        if (article == null) {
+            throw new BusinessException("Article introuvable.");
+        }
+        return article;
+    }
+
+    public Article creer(String titre, String contenu, boolean publie, List<Long> motCleIds) {
+        Article article = new Article();
+        remplir(article, titre, contenu, publie, motCleIds);
+        return articleRepository.save(article);
+    }
+
+    public Article modifier(Long id, String titre, String contenu, boolean publie,
+                            List<Long> motCleIds) {
+        Article article = trouver(id);
+        remplir(article, titre, contenu, publie, motCleIds);
+        return articleRepository.save(article);
+    }
+
+    public void supprimer(Long id) {
+        trouver(id);
+        articleRepository.delete(id);
+    }
+
+    private void remplir(Article article, String titre, String contenu, boolean publie,
+                         List<Long> motCleIds) {
+        article.setTitre(titre == null ? "" : titre.trim());
+        article.setContenu(contenu == null ? "" : contenu.trim());
+        article.setPublie(publie);
+
+        Set<ConstraintViolation<Article>> erreurs = VALIDATOR.validate(article);
+        if (!erreurs.isEmpty()) {
+            throw new BusinessException(erreurs.iterator().next().getMessage());
+        }
+
+        Set<MotCle> motsCles = new HashSet<>();
+        for (Long motCleId : motCleIds) {
+            MotCle motCle = motCleRepository.findById(motCleId);
+            if (motCle == null) {
+                throw new BusinessException("Mot-clé introuvable.");
+            }
+            motsCles.add(motCle);
+        }
+        article.setMotsCles(motsCles);
+    }
+}
