@@ -23,7 +23,7 @@
 <body>
     <nav>
         <a href="${pageContext.request.contextPath}/admin/articles">Articles</a>
-        <a href="${pageContext.request.contextPath}/mots-cles">Mots-clés</a>
+        <a href="${pageContext.request.contextPath}/admin/mots-cles">Mots-clés</a>
     </nav>
 
     <h1>Articles d'aide</h1>
@@ -96,7 +96,7 @@
                 <label><input type="checkbox" name="motCleIds" value="${m.id}" ${selection.contains(m.id) ? 'checked' : ''}> <c:out value="${m.libelle}"/></label>
             </c:forEach>
             <c:if test="${empty motsCles}">
-                Aucun mot-clé : <a href="${pageContext.request.contextPath}/mots-cles">créez-en un d'abord</a>.
+                Aucun mot-clé : <a href="${pageContext.request.contextPath}/admin/mots-cles">créez-en un d'abord</a>.
             </c:if>
         </div>
 

@@ -12,10 +12,27 @@ import jakarta.validation.Validator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 @Stateless
 public class ArticleService {
 
+    private static final int MAX_EXTRAITS = 3;
+
+    /** Les articles publiés les plus pertinents pour une question (3 au maximum). */
+    public List<Article> trouverPourQuestion(String question) {
+        List<String> termes = RechercheTexte.extraireTermes(question);
+        if (termes.isEmpty()) {
+            return List.of();
+        }
+        List<Article> candidats = new ArrayList<>(articleRepository.rechercherPublies(termes));
+        candidats.sort(Comparator
+                .comparingInt((Article a) -> RechercheTexte.score(a, termes)).reversed());
+        return candidats.size() > MAX_EXTRAITS
+                ? new ArrayList<>(candidats.subList(0, MAX_EXTRAITS))
+                : candidats;
+    }
     private static final Validator VALIDATOR =
             Validation.buildDefaultValidatorFactory().getValidator();
 

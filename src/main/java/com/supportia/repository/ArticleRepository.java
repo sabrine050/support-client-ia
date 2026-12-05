@@ -54,4 +54,28 @@ public class ArticleRepository {
             em.remove(article);
         }
     }
+    public List<Article> rechercherPublies(List<String> termes) {
+        if (termes.isEmpty()) {
+            return List.of();
+        }
+        StringBuilder jpql = new StringBuilder(
+                "SELECT DISTINCT a FROM Article a LEFT JOIN FETCH a.motsCles"
+                        + " WHERE a.publie = true AND (");
+        for (int i = 0; i < termes.size(); i++) {
+            if (i > 0) {
+                jpql.append(" OR ");
+            }
+            jpql.append("LOWER(a.titre) LIKE :t").append(i)
+                    .append(" OR LOWER(a.contenu) LIKE :t").append(i)
+                    .append(" OR a.id IN (SELECT a2.id FROM Article a2 JOIN a2.motsCles m")
+                    .append(" WHERE LOWER(m.libelle) LIKE :t").append(i).append(")");
+        }
+        jpql.append(")");
+
+        TypedQuery<Article> query = em.createQuery(jpql.toString(), Article.class);
+        for (int i = 0; i < termes.size(); i++) {
+            query.setParameter("t" + i, "%" + termes.get(i) + "%");
+        }
+        return query.getResultList();
+    }
 }

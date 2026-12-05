@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
-@WebServlet("/mots-cles")
+@WebServlet("/admin/mots-cles")
 public class MotCleServlet extends HttpServlet {
 
     @EJB
@@ -68,6 +68,6 @@ public class MotCleServlet extends HttpServlet {
             session.setAttribute("erreur", "Identifiant invalide.");
         }
 
-        resp.sendRedirect(req.getContextPath() + "/mots-cles");
+        resp.sendRedirect(req.getContextPath() + "/admin/mots-cles");
     }
 }
