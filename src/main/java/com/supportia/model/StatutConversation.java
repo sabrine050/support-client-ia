@@ -1,4 +1,5 @@
 package com.supportia.model;
 
-public class StatutConversation {
+public enum StatutConversation {
+    BOT, EN_ATTENTE, PRISE_EN_CHARGE, CLOSE
 }

@@ -1,4 +1,5 @@
 package com.supportia.model;
 
-public class Expediteur {
+public enum Expediteur {
+    CLIENT, BOT, AGENT
 }
