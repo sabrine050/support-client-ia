@@ -31,9 +31,13 @@ public class Article {
     private LocalDateTime dateCreation = LocalDateTime.now();
 
     // À activer quand l'entité Categorie de ton binôme est prête :
-    // @ManyToOne
-    // @JoinColumn(name = "categorie_id")
-    // private Categorie categorie;
+     @ManyToOne
+     @JoinColumn(name = "categorie_id")
+     private Categorie categorie;
+
+    @ManyToOne
+    @JoinColumn(name = "auteur_id")
+    private Utilisateur auteur;
 
     @ManyToMany
     @JoinTable(
@@ -57,4 +61,8 @@ public class Article {
     public void setDateCreation(LocalDateTime dateCreation) { this.dateCreation = dateCreation; }
     public Set<MotCle> getMotsCles() { return motsCles; }
     public void setMotsCles(Set<MotCle> motsCles) { this.motsCles = motsCles; }
+    public Categorie getCategorie() { return categorie; }
+    public void setCategorie(Categorie categorie) { this.categorie = categorie; }
+    public Utilisateur getAuteur() { return auteur; }
+    public void setAuteur(Utilisateur auteur) { this.auteur = auteur; }
 }

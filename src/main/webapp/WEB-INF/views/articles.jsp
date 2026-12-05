@@ -16,7 +16,7 @@
         .brouillon { background: #eee; padding: 2px 8px; border-radius: 6px; }
         form.inline { display: inline; }
         label.champ { display: block; margin: 12px 0 4px; font-weight: bold; }
-        input[type=text], textarea { width: 100%; padding: 6px; box-sizing: border-box; }
+        input[type=text], textarea, select { width: 100%; padding: 6px; box-sizing: border-box; }
         .mots label { display: inline-block; margin: 4px 12px 4px 0; }
     </style>
 </head>
@@ -24,6 +24,11 @@
     <nav>
         <a href="${pageContext.request.contextPath}/admin/articles">Articles</a>
         <a href="${pageContext.request.contextPath}/admin/mots-cles">Mots-clés</a>
+        <form method="post" action="${pageContext.request.contextPath}/deconnexion"
+              style="display:inline; float:right;">
+            <c:out value="${sessionScope.utilisateurNom}"/>
+            <button type="submit">Déconnexion</button>
+        </form>
     </nav>
 
     <h1>Articles d'aide</h1>
@@ -38,10 +43,11 @@
     </form>
 
     <table>
-        <tr><th>Titre</th><th>Mots-clés</th><th>Statut</th><th>Actions</th></tr>
+        <tr><th>Titre</th><th>Catégorie</th><th>Mots-clés</th><th>Statut</th><th>Actions</th></tr>
         <c:forEach var="a" items="${articles}">
             <tr>
                 <td><c:out value="${a.titre}"/></td>
+                <td><c:out value="${a.categorie.nom}"/></td>
                 <td>
                     <c:forEach var="m" items="${a.motsCles}" varStatus="st">
                         <c:out value="${m.libelle}"/><c:if test="${!st.last}">, </c:if>
@@ -65,7 +71,7 @@
             </tr>
         </c:forEach>
         <c:if test="${empty articles}">
-            <tr><td colspan="4">Aucun article.</td></tr>
+            <tr><td colspan="5">Aucun article.</td></tr>
         </c:if>
     </table>
 
@@ -89,6 +95,14 @@
 
         <label class="champ" for="titre">Titre</label>
         <input type="text" id="titre" name="titre" maxlength="200" required value="<c:out value='${articleEdite.titre}'/>">
+
+        <label class="champ" for="categorieId">Catégorie</label>
+        <select id="categorieId" name="categorieId" required>
+            <option value="">-- Choisir --</option>
+            <c:forEach var="c" items="${categories}">
+                <option value="${c.id}" ${c.id == categorieChoisie ? 'selected' : ''}><c:out value="${c.nom}"/></option>
+            </c:forEach>
+        </select>
 
         <label class="champ">Mots-clés</label>
         <div class="mots">

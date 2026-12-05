@@ -1,24 +1,43 @@
 package com.supportia.service;
 
 import com.supportia.model.Article;
+import com.supportia.model.Categorie;
 import com.supportia.model.MotCle;
+import com.supportia.model.Utilisateur;
 import com.supportia.repository.ArticleRepository;
+import com.supportia.repository.CategorieRepository;
 import com.supportia.repository.MotCleRepository;
+import com.supportia.repository.UtilisateurRepository;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.ArrayList;
-import java.util.Comparator;
 
 @Stateless
 public class ArticleService {
 
     private static final int MAX_EXTRAITS = 3;
+
+    private static final Validator VALIDATOR =
+            Validation.buildDefaultValidatorFactory().getValidator();
+
+    @EJB
+    private ArticleRepository articleRepository;
+
+    @EJB
+    private MotCleRepository motCleRepository;
+
+    @EJB
+    private CategorieRepository categorieRepository;
+
+    @EJB
+    private UtilisateurRepository utilisateurRepository;
 
     /** Les articles publiés les plus pertinents pour une question (3 au maximum). */
     public List<Article> trouverPourQuestion(String question) {
@@ -33,14 +52,6 @@ public class ArticleService {
                 ? new ArrayList<>(candidats.subList(0, MAX_EXTRAITS))
                 : candidats;
     }
-    private static final Validator VALIDATOR =
-            Validation.buildDefaultValidatorFactory().getValidator();
-
-    @EJB
-    private ArticleRepository articleRepository;
-
-    @EJB
-    private MotCleRepository motCleRepository;
 
     public List<Article> lister(String recherche) {
         return articleRepository.rechercher(recherche);
@@ -54,16 +65,23 @@ public class ArticleService {
         return article;
     }
 
-    public Article creer(String titre, String contenu, boolean publie, List<Long> motCleIds) {
+    public Article creer(String titre, String contenu, boolean publie,
+                         Long categorieId, Long auteurId, List<Long> motCleIds) {
         Article article = new Article();
-        remplir(article, titre, contenu, publie, motCleIds);
+        remplir(article, titre, contenu, publie, categorieId, motCleIds);
+
+        Utilisateur auteur = auteurId == null ? null : utilisateurRepository.findById(auteurId);
+        if (auteur == null) {
+            throw new BusinessException("Auteur introuvable : reconnectez-vous.");
+        }
+        article.setAuteur(auteur);
         return articleRepository.save(article);
     }
 
     public Article modifier(Long id, String titre, String contenu, boolean publie,
-                            List<Long> motCleIds) {
+                            Long categorieId, List<Long> motCleIds) {
         Article article = trouver(id);
-        remplir(article, titre, contenu, publie, motCleIds);
+        remplir(article, titre, contenu, publie, categorieId, motCleIds);
         return articleRepository.save(article);
     }
 
@@ -73,7 +91,7 @@ public class ArticleService {
     }
 
     private void remplir(Article article, String titre, String contenu, boolean publie,
-                         List<Long> motCleIds) {
+                         Long categorieId, List<Long> motCleIds) {
         article.setTitre(titre == null ? "" : titre.trim());
         article.setContenu(contenu == null ? "" : contenu.trim());
         article.setPublie(publie);
@@ -82,6 +100,15 @@ public class ArticleService {
         if (!erreurs.isEmpty()) {
             throw new BusinessException(erreurs.iterator().next().getMessage());
         }
+
+        if (categorieId == null) {
+            throw new BusinessException("La catégorie est obligatoire.");
+        }
+        Categorie categorie = categorieRepository.findById(categorieId);
+        if (categorie == null) {
+            throw new BusinessException("Catégorie introuvable.");
+        }
+        article.setCategorie(categorie);
 
         Set<MotCle> motsCles = new HashSet<>();
         for (Long motCleId : motCleIds) {

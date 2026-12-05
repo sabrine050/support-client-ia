@@ -2,8 +2,10 @@ package com.supportia.web;
 
 import com.supportia.model.Article;
 import com.supportia.model.MotCle;
+import com.supportia.security.SessionUtilisateur;
 import com.supportia.service.ArticleService;
 import com.supportia.service.BusinessException;
+import com.supportia.service.CategorieService;
 import com.supportia.service.MotCleService;
 import jakarta.ejb.EJB;
 import jakarta.servlet.ServletException;
@@ -27,6 +29,9 @@ public class ArticleServlet extends HttpServlet {
     @EJB
     private MotCleService motCleService;
 
+    @EJB
+    private CategorieService categorieService;
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
@@ -41,6 +46,9 @@ public class ArticleServlet extends HttpServlet {
                 edite = articleService.trouver(Long.valueOf(edit));
                 for (MotCle motCle : edite.getMotsCles()) {
                     selection.add(motCle.getId());
+                }
+                if (edite.getCategorie() != null) {
+                    req.setAttribute("categorieChoisie", edite.getCategorie().getId());
                 }
             } catch (BusinessException | NumberFormatException e) {
                 req.setAttribute("erreur", "Article introuvable.");
@@ -60,14 +68,16 @@ public class ArticleServlet extends HttpServlet {
         String contenu = req.getParameter("contenu");
         boolean publie = "on".equals(req.getParameter("publie"));
         List<Long> motCleIds = lireIds(req.getParameterValues("motCleIds"));
+        Long categorieId = lireId(req.getParameter("categorieId"));
+        Long auteurId = SessionUtilisateur.id(session);
 
         try {
             if ("creer".equals(action)) {
-                articleService.creer(titre, contenu, publie, motCleIds);
+                articleService.creer(titre, contenu, publie, categorieId, auteurId, motCleIds);
                 session.setAttribute("message", "Article ajouté.");
             } else if ("modifier".equals(action)) {
                 articleService.modifier(Long.valueOf(req.getParameter("id")),
-                        titre, contenu, publie, motCleIds);
+                        titre, contenu, publie, categorieId, motCleIds);
                 session.setAttribute("message", "Article modifié.");
             } else if ("supprimer".equals(action)) {
                 articleService.supprimer(Long.valueOf(req.getParameter("id")));
@@ -87,6 +97,7 @@ public class ArticleServlet extends HttpServlet {
                 brouillon.setContenu(contenu);
                 brouillon.setPublie(publie);
                 req.setAttribute("erreur", message);
+                req.setAttribute("categorieChoisie", categorieId);
                 afficher(req, resp, brouillon, new HashSet<>(motCleIds));
             } else {
                 session.setAttribute("erreur", message);
@@ -103,6 +114,7 @@ public class ArticleServlet extends HttpServlet {
         req.setAttribute("q", q == null ? "" : q);
         req.setAttribute("articles", articleService.lister(q));
         req.setAttribute("motsCles", motCleService.lister());
+        req.setAttribute("categories", categorieService.lister());
         req.setAttribute("articleEdite", edite);
         req.setAttribute("selection", selection);
         req.getRequestDispatcher("/WEB-INF/views/articles.jsp").forward(req, resp);
