@@ -44,7 +44,7 @@ Java 17+ (JDK 23 chez nous), Jakarta EE 10 (Servlets, JSP/JSTL, JPA/Hibernate, W
 | Connexion, BCrypt, filtre de sécurité, pages d'erreur | À faire | E2 |
 | CRUD des catégories et des utilisateurs | À faire | E2 |
 | Entités `Conversation` et `Message`, enums de statut | À faire ensemble | E1 + E2 |
-| Client IA (`AiClient`, `MockAiClient`, `RealAiClient`) et `ChatbotService` | À faire | E1 |
+| Client IA (`AiClient`, `MockAiClient`, `RealAiClient`) et `ChatbotService` | fait | E1 |
 | Écran client, bouton « Parler à un agent » | À faire | E1 |
 | Route de transfert, espace agent, prise en charge | À faire | E2 |
 | WebSocket (serveur : E2, côté client : E1) | À faire | E1 + E2 |
