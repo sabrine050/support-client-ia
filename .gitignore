@@ -38,3 +38,14 @@ config.local.properties
 .settings/
 .classpath
 .project
+
+# Fichiers de secrets possibles (clé d'API)
+secrets.properties
+application-local.properties
+*.env
+*.pem
+
+# IntelliJ et système
+out/
+.DS_Store
+Thumbs.db
