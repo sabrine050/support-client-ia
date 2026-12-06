@@ -117,7 +117,7 @@ public class ChatbotService {
         try {
             return aiClient.repondre(question, extraits, historique);
         } catch (AiException e) {
-            LOG.log(Level.WARNING, "Appel à l'IA en échec : {0}", e.getMessage());
+            LOG.log(Level.WARNING, "Appel à l''IA en échec : {0}", e.getMessage());
             return null; // API en panne : compte comme un échec, sans annuler la transaction
         }
     }
