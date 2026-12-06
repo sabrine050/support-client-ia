@@ -38,7 +38,7 @@
     </form>
 
     <table>
-        <tr><th>N°</th><th>Début</th><th>Statut</th><th>Note</th></tr>
+        <tr><th>N°</th><th>Début</th><th>Statut</th><th>Note</th><th></th></tr>
         <c:forEach var="c" items="${conversations}">
             <tr>
                 <td><c:out value="${c.id}"/></td>
@@ -59,10 +59,11 @@
                         <c:otherwise>-</c:otherwise>
                     </c:choose>
                 </td>
+                <td><a href="${pageContext.request.contextPath}/client/chat?id=${c.id}">Ouvrir</a></td>
             </tr>
         </c:forEach>
         <c:if test="${empty conversations}">
-            <tr><td colspan="4">Aucune conversation. Cliquez sur « Nouvelle conversation ».</td></tr>
+            <tr><td colspan="5">Aucune conversation. Cliquez sur « Nouvelle conversation ».</td></tr>
         </c:if>
     </table>
 </body>

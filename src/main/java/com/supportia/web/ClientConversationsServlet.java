@@ -1,5 +1,6 @@
 package com.supportia.web;
 
+import com.supportia.model.Conversation;
 import com.supportia.security.SessionUtilisateur;
 import com.supportia.service.BusinessException;
 import com.supportia.service.ConversationService;
@@ -41,11 +42,11 @@ public class ClientConversationsServlet extends HttpServlet {
 
         HttpSession session = req.getSession();
         try {
-            conversationService.demarrer(SessionUtilisateur.id(session));
-            session.setAttribute("message", "Nouvelle conversation créée.");
+            Conversation conversation = conversationService.demarrer(SessionUtilisateur.id(session));
+            resp.sendRedirect(req.getContextPath() + "/client/chat?id=" + conversation.getId());
         } catch (BusinessException e) {
             session.setAttribute("erreur", e.getMessage());
+            resp.sendRedirect(req.getContextPath() + "/client/conversations");
         }
-        resp.sendRedirect(req.getContextPath() + "/client/conversations");
     }
 }
