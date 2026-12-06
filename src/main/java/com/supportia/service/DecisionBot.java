@@ -20,6 +20,10 @@ public final class DecisionBot {
     public static boolean botActif(StatutConversation statut) {
         return statut == StatutConversation.BOT;
     }
+    /** Le transfert manuel vers un agent n'est possible que tant que le statut est BOT. */
+    public static boolean transfertManuelPossible(StatutConversation statut) {
+        return statut == StatutConversation.BOT;
+    }
 
     /**
      * @param reponseObtenue true si des articles ont été trouvés ET que l'IA a répondu ;

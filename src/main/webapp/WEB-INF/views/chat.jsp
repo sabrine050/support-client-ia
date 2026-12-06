@@ -37,7 +37,7 @@
 
     <h1>Conversation n° <c:out value="${conversation.id}"/></h1>
 
-    <div class="statut ${conversation.statut}">
+    <div class="statut ${conversation.statut}" id="bandeau-statut">
         <c:choose>
             <c:when test="${conversation.statut == 'BOT'}">Vous discutez avec l'assistant automatique.</c:when>
             <c:when test="${conversation.statut == 'EN_ATTENTE'}">Votre demande a été transmise : un agent va vous répondre dès que possible.</c:when>
@@ -45,6 +45,13 @@
             <c:otherwise>Cette conversation est terminée.</c:otherwise>
         </c:choose>
     </div>
+
+    <c:if test="${conversation.statut == 'BOT'}">
+        <p>
+            <button type="button" id="btn-agent">Parler à un agent</button>
+        </p>
+    </c:if>
+    <div class="ko" id="erreur-js" style="display:none;"></div>
 
     <c:if test="${not empty message}"><div class="ok"><c:out value="${message}"/></div></c:if>
     <c:if test="${not empty erreur}"><div class="ko"><c:out value="${erreur}"/></div></c:if>
@@ -82,6 +89,41 @@
         </form>
     </c:if>
 
-    <script>window.scrollTo(0, document.body.scrollHeight);</script>
+    <script>
+        window.scrollTo(0, document.body.scrollHeight);
+
+        var boutonAgent = document.getElementById('btn-agent');
+        if (boutonAgent) {
+            boutonAgent.addEventListener('click', function () {
+                boutonAgent.disabled = true;
+                var zoneErreur = document.getElementById('erreur-js');
+                zoneErreur.style.display = 'none';
+
+                fetch('${pageContext.request.contextPath}/api/conversations/${conversation.id}/transfert', {
+                    method: 'POST',
+                    credentials: 'same-origin'
+                })
+                .then(function (reponse) {
+                    return reponse.json().then(function (donnees) {
+                        return { ok: reponse.ok, donnees: donnees };
+                    });
+                })
+                .then(function (resultat) {
+                    if (resultat.ok) {
+                        window.location.reload();          // le nouveau statut s'affiche
+                    } else {
+                        zoneErreur.textContent = resultat.donnees.erreur || 'Transfert impossible.';
+                        zoneErreur.style.display = 'block';
+                        boutonAgent.disabled = false;
+                    }
+                })
+                .catch(function () {
+                    zoneErreur.textContent = 'Erreur réseau. Réessayez.';
+                    zoneErreur.style.display = 'block';
+                    boutonAgent.disabled = false;
+                });
+            });
+        }
+    </script>
 </body>
 </html>

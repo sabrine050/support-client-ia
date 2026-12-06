@@ -60,4 +60,11 @@ class DecisionBotTest {
         assertEquals(Action.DEMANDER_REFORMULATION, d3.action());
         assertEquals(1, d3.echecsConsecutifs());
     }
+    @Test
+    void transfertManuelSeulementAuStatutBot() {
+        assertTrue(DecisionBot.transfertManuelPossible(StatutConversation.BOT));
+        assertFalse(DecisionBot.transfertManuelPossible(StatutConversation.EN_ATTENTE));
+        assertFalse(DecisionBot.transfertManuelPossible(StatutConversation.PRISE_EN_CHARGE));
+        assertFalse(DecisionBot.transfertManuelPossible(StatutConversation.CLOSE));
+    }
 }

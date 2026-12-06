@@ -3,6 +3,7 @@ package com.supportia.service;
 import com.supportia.model.Conversation;
 import com.supportia.model.Expediteur;
 import com.supportia.model.Message;
+import com.supportia.model.StatutConversation;
 import com.supportia.model.Utilisateur;
 import com.supportia.repository.ConversationRepository;
 import com.supportia.repository.MessageRepository;
@@ -16,6 +17,9 @@ public class ConversationService {
 
     static final String MESSAGE_ACCUEIL =
             "Bonjour ! Posez-moi votre question, je cherche la réponse dans nos articles d'aide.";
+
+    static final String MESSAGE_TRANSFERT =
+            "Votre demande a été transmise à un agent. Il vous répondra dès que possible.";
 
     @EJB
     private ConversationRepository conversationRepository;
@@ -36,11 +40,7 @@ public class ConversationService {
         conversation.setClient(client);
         conversationRepository.save(conversation);
 
-        Message accueil = new Message();
-        accueil.setConversation(conversation);
-        accueil.setExpediteur(Expediteur.BOT);
-        accueil.setContenu(MESSAGE_ACCUEIL);
-        messageRepository.save(accueil);
+        enregistrerMessageBot(conversation, MESSAGE_ACCUEIL);
         return conversation;
     }
 
@@ -65,5 +65,28 @@ public class ConversationService {
     public List<Message> messagesPourClient(Long conversationId, Long clientId) {
         trouverPourClient(conversationId, clientId);
         return messageRepository.findByConversation(conversationId);
+    }
+
+    /**
+     * Transfert manuel demandé par le client : la conversation passe de BOT à EN_ATTENTE.
+     * Impossible dès que le statut n'est plus BOT (déjà transférée, prise en charge ou close).
+     */
+    public Conversation transferer(Long conversationId, Long clientId) {
+        Conversation conversation = trouverPourClient(conversationId, clientId);
+        if (!DecisionBot.transfertManuelPossible(conversation.getStatut())) {
+            throw new BusinessException(
+                    "Le transfert n'est possible que pendant l'échange avec l'assistant.");
+        }
+        conversation.setStatut(StatutConversation.EN_ATTENTE);
+        enregistrerMessageBot(conversation, MESSAGE_TRANSFERT);
+        return conversationRepository.save(conversation);
+    }
+
+    private void enregistrerMessageBot(Conversation conversation, String contenu) {
+        Message message = new Message();
+        message.setConversation(conversation);
+        message.setExpediteur(Expediteur.BOT);
+        message.setContenu(contenu);
+        messageRepository.save(message);
     }
 }
