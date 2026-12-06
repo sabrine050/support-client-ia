@@ -45,6 +45,25 @@
             <c:otherwise>Cette conversation est terminée.</c:otherwise>
         </c:choose>
     </div>
+        <c:if test="${conversation.statut == 'CLOSE'}">
+            <c:choose>
+                <c:when test="${not empty conversation.satisfaction}">
+                    <p>Votre note : <strong><c:out value="${conversation.satisfaction}"/>/5</strong>. Merci !</p>
+                </c:when>
+                <c:otherwise>
+                    <form method="post" action="${pageContext.request.contextPath}/client/notation">
+                        <input type="hidden" name="id" value="${conversation.id}">
+                        <p><strong>Comment s'est passée cette conversation ? (1 = mauvais, 5 = excellent)</strong></p>
+                        <c:forEach var="n" begin="1" end="5">
+                            <label style="margin-right:12px;">
+                                <input type="radio" name="note" value="${n}" required> <c:out value="${n}"/>
+                            </label>
+                        </c:forEach>
+                        <button type="submit">Envoyer ma note</button>
+                    </form>
+                </c:otherwise>
+            </c:choose>
+        </c:if>
 
     <c:if test="${conversation.statut == 'BOT'}">
         <p>

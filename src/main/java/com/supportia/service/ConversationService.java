@@ -81,6 +81,23 @@ public class ConversationService {
         enregistrerMessageBot(conversation, MESSAGE_TRANSFERT);
         return conversationRepository.save(conversation);
     }
+    /** Note de satisfaction (1 à 5), une seule fois, uniquement après la clôture. */
+    public Conversation noter(Long conversationId, Long clientId, Integer note) {
+        Conversation conversation = trouverPourClient(conversationId, clientId);
+        if (!NotationPolicy.notationPossible(conversation.getStatut())) {
+            throw new BusinessException(
+                    "Vous pourrez noter la conversation une fois qu'elle sera terminée.");
+        }
+        if (conversation.getSatisfaction() != null) {
+            throw new BusinessException("Cette conversation a déjà été notée.");
+        }
+        if (!NotationPolicy.noteValide(note)) {
+            throw new BusinessException("La note doit être comprise entre "
+                    + NotationPolicy.NOTE_MIN + " et " + NotationPolicy.NOTE_MAX + ".");
+        }
+        conversation.setSatisfaction(note);
+        return conversationRepository.save(conversation);
+    }
 
     private void enregistrerMessageBot(Conversation conversation, String contenu) {
         Message message = new Message();
