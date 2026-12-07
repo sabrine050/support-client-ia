@@ -24,6 +24,7 @@
     <nav>
         <a href="${pageContext.request.contextPath}/admin/articles">Articles</a>
         <a href="${pageContext.request.contextPath}/admin/mots-cles">Mots-clés</a>
+        <a href="${pageContext.request.contextPath}/admin/tableau-de-bord">Tableau de bord</a>
         <form method="post" action="${pageContext.request.contextPath}/deconnexion"
               style="display:inline; float:right;">
             <c:out value="${sessionScope.utilisateurNom}"/>
