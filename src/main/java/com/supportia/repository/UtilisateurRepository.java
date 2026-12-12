@@ -37,4 +37,26 @@ public class UtilisateurRepository {
         }
         return em.merge(utilisateur);
     }
+
+    public long compterArticles(Long auteurId) {
+        return em.createQuery(
+                        "SELECT COUNT(a) FROM Article a WHERE a.auteur.id = :id", Long.class)
+                .setParameter("id", auteurId)
+                .getSingleResult();
+    }
+
+    public long compterConversations(Long utilisateurId) {
+        return em.createQuery(
+                        "SELECT COUNT(c) FROM Conversation c"
+                                + " WHERE c.client.id = :id OR c.agent.id = :id", Long.class)
+                .setParameter("id", utilisateurId)
+                .getSingleResult();
+    }
+
+    public void delete(Long id) {
+        Utilisateur utilisateur = em.find(Utilisateur.class, id);
+        if (utilisateur != null) {
+            em.remove(utilisateur);
+        }
+    }
 }

@@ -58,14 +58,38 @@ public class UtilisateurService {
     }
 
     public Utilisateur modifier(Long id, String nom, String email, Role role, boolean actif,
-                                String nouveauMotDePasse) {
+                                String nouveauMotDePasse, Long acteurId) {
         Utilisateur utilisateur = trouver(id);
+
+        // Un administrateur ne peut pas se couper lui-même l'accès
+        if (id.equals(acteurId)) {
+            if (!actif) {
+                throw new BusinessException("Vous ne pouvez pas désactiver votre propre compte.");
+            }
+            if (role != utilisateur.getRole()) {
+                throw new BusinessException("Vous ne pouvez pas changer votre propre rôle.");
+            }
+        }
+
         remplir(utilisateur, nom, email, role);
         utilisateur.setActif(actif);
         if (nouveauMotDePasse != null && !nouveauMotDePasse.isEmpty()) {
             definirMotDePasse(utilisateur, nouveauMotDePasse);
         }
         return utilisateurRepository.save(utilisateur);
+    }
+
+    public void supprimer(Long id, Long acteurId) {
+        trouver(id);
+        if (id.equals(acteurId)) {
+            throw new BusinessException("Vous ne pouvez pas supprimer votre propre compte.");
+        }
+        if (utilisateurRepository.compterArticles(id) > 0
+                || utilisateurRepository.compterConversations(id) > 0) {
+            throw new BusinessException("Impossible de supprimer : cet utilisateur a des articles "
+                    + "ou des conversations. Désactivez son compte à la place.");
+        }
+        utilisateurRepository.delete(id);
     }
 
     /** Vérifie les identifiants. Message volontairement identique si l'email ou le mot de passe est faux. */

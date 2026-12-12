@@ -1,0 +1,28 @@
+body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 12px; }
+nav { margin-bottom: 20px; overflow: hidden; }
+nav a { margin-right: 16px; }
+h2 { margin-top: 36px; border-bottom: 2px solid #ddd; padding-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0 30px; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
+.ok { background: #e6f4ea; padding: 10px; margin: 10px 0; }
+.ko { background: #fdecea; padding: 10px; margin: 10px 0; }
+form.inline { display: inline; }
+label.champ { display: block; margin: 12px 0 4px; font-weight: bold; }
+input[type=text], input[type=email], input[type=password], select, textarea {
+    width: 100%; padding: 6px; box-sizing: border-box; }
+small { color: #666; }
+.badge { padding: 2px 8px; border-radius: 6px; }
+.BOT { background: #e3f0fd; }
+.EN_ATTENTE { background: #fff3cd; }
+.PRISE_EN_CHARGE { background: #e6f4ea; }
+.CLOSE { background: #eee; }
+.actif { background: #e6f4ea; padding: 2px 8px; border-radius: 6px; }
+.inactif { background: #eee; padding: 2px 8px; border-radius: 6px; }
+.statut { padding: 10px; border-radius: 6px; margin: 12px 0; }
+#fil { margin: 16px 0; }
+.msg { padding: 10px 14px; border-radius: 10px; margin: 8px 0; max-width: 80%; white-space: pre-wrap; }
+.msg small { display: block; margin-bottom: 4px; white-space: normal; }
+.msg.CLIENT { background: #d8e8ff; margin-left: auto; }
+.msg.BOT { background: #f0f0f0; }
+.msg.AGENT { background: #dff3e0; }
+.sources { margin-top: 8px; font-size: 13px; color: #444; white-space: normal; }

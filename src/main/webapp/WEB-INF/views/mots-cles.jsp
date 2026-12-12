@@ -16,15 +16,7 @@
     </style>
 </head>
 <body>
-       <nav>
-           <a href="${pageContext.request.contextPath}/admin/articles">Articles</a>
-           <a href="${pageContext.request.contextPath}/admin/mots-cles">Mots-clés</a>
-           <form method="post" action="${pageContext.request.contextPath}/deconnexion"
-                 style="display:inline; float:right;">
-               <c:out value="${sessionScope.utilisateurNom}"/>
-               <button type="submit">Déconnexion</button>
-           </form>
-       </nav>
+       <%@ include file="/WEB-INF/views/nav-admin.jspf" %>
 
     <h1>Gestion des mots-clés</h1>
 
