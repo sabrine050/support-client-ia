@@ -10,6 +10,7 @@ import com.supportia.repository.MessageRepository;
 import com.supportia.repository.UtilisateurRepository;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @Stateless
@@ -29,6 +30,9 @@ public class ConversationService {
 
     @EJB
     private UtilisateurRepository utilisateurRepository;
+
+    @Inject
+    private PublicationEvenements evenements;
 
     /** Ouvre une nouvelle conversation (statut BOT) avec un message d'accueil du bot. */
     public Conversation demarrer(Long clientId) {
@@ -78,9 +82,12 @@ public class ConversationService {
                     "Le transfert n'est possible que pendant l'échange avec l'assistant.");
         }
         conversation.setStatut(StatutConversation.EN_ATTENTE);
+        conversationRepository.save(conversation);
         enregistrerMessageBot(conversation, MESSAGE_TRANSFERT);
-        return conversationRepository.save(conversation);
+        evenements.statut(conversation);
+        return conversation;
     }
+
     /** Note de satisfaction (1 à 5), une seule fois, uniquement après la clôture. */
     public Conversation noter(Long conversationId, Long clientId, Integer note) {
         Conversation conversation = trouverPourClient(conversationId, clientId);
@@ -105,5 +112,6 @@ public class ConversationService {
         message.setExpediteur(Expediteur.BOT);
         message.setContenu(contenu);
         messageRepository.save(message);
+        evenements.message(message);
     }
 }

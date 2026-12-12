@@ -53,6 +53,9 @@ public class ChatbotService {
     @Inject
     private AiClient aiClient;
 
+    @Inject
+    private PublicationEvenements evenements;
+
     /**
      * Enregistre la question du client, puis, si la conversation est encore au statut BOT,
      * fait répondre le bot (ou escalade vers un agent). Tout se passe dans une transaction.
@@ -99,6 +102,7 @@ public class ChatbotService {
             case ESCALADER -> {
                 conversation.setStatut(StatutConversation.EN_ATTENTE);
                 enregistrer(conversation, Expediteur.BOT, MSG_ESCALADE, List.of());
+                evenements.statut(conversation);
             }
             case IGNORER -> { }
         }
@@ -106,7 +110,6 @@ public class ChatbotService {
     }
 
     // ---- méthodes internes ----
-
 
     /** Appelle l'IA si des articles ont été trouvés ; renvoie null en cas d'échec. */
     private String chercherReponse(String question, List<AiMessage> historique,
@@ -143,5 +146,6 @@ public class ChatbotService {
         message.setContenu(contenu);
         message.setSources(new LinkedHashSet<>(sources));
         messageRepository.save(message);
+        evenements.message(message);
     }
 }
