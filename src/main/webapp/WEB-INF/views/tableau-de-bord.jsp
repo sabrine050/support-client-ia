@@ -79,7 +79,42 @@
     </table>
 
     <%-- ===== SECTION 2 : AGENTS (Étudiant 2) ===== --%>
-    <h2>2. Agents</h2>
-    <p><em>Section à compléter par Étudiant 2 (statistiques des agents).</em></p>
-</body>
+        <h2>2. Agents</h2>
+
+        <div class="cartes">
+            <div class="carte">
+                <div class="valeur"><c:out value="${statsAgents.enAttente}"/></div>
+                <div class="legende">Conversations en attente</div>
+            </div>
+            <div class="carte">
+                <div class="valeur"><c:out value="${statsAgents.enCours}"/></div>
+                <div class="legende">Prises en charge (en cours)</div>
+            </div>
+            <div class="carte">
+                <div class="valeur"><c:out value="${statsAgents.cloturees}"/></div>
+                <div class="legende">Clôturées</div>
+            </div>
+        </div>
+
+        <h3>Activité par agent</h3>
+        <table>
+            <tr><th>Agent</th><th>Conversations prises</th><th>Clôturées</th><th>Note moyenne</th></tr>
+            <c:forEach var="a" items="${statsAgents.agents}">
+                <tr>
+                    <td><c:out value="${a.nom}"/></td>
+                    <td><c:out value="${a.prisesEnCharge}"/></td>
+                    <td><c:out value="${a.cloturees}"/></td>
+                    <td>
+                        <c:choose>
+                            <c:when test="${empty a.noteMoyenne}">-</c:when>
+                            <c:otherwise><c:out value="${a.noteMoyenne}"/> / 5</c:otherwise>
+                        </c:choose>
+                    </td>
+                </tr>
+            </c:forEach>
+            <c:if test="${empty statsAgents.agents}">
+                <tr><td colspan="4">Aucun agent.</td></tr>
+            </c:if>
+        </table>
+    </body>
 </html>

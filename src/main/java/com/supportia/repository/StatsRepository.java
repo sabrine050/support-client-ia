@@ -2,6 +2,7 @@ package com.supportia.repository;
 
 import com.supportia.model.Expediteur;
 import com.supportia.model.StatutConversation;
+import com.supportia.model.Role;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -59,6 +60,27 @@ public class StatsRepository {
                                 + " GROUP BY c.nom"
                                 + " ORDER BY COUNT(DISTINCT m) DESC, c.nom",
                         Object[].class)
+                .getResultList();
+    }
+    public long compterParStatut(StatutConversation statut) {
+        return em.createQuery(
+                        "SELECT COUNT(c) FROM Conversation c WHERE c.statut = :statut", Long.class)
+                .setParameter("statut", statut)
+                .getSingleResult();
+    }
+
+    /** Par agent : nom, conversations prises, conversations clôturées, note moyenne. */
+    public List<Object[]> statsParAgent() {
+        return em.createQuery(
+                        "SELECT u.id, u.nom, COUNT(c),"
+                                + " SUM(CASE WHEN c.statut = :close THEN 1 ELSE 0 END),"
+                                + " AVG(c.satisfaction)"
+                                + " FROM Utilisateur u LEFT JOIN Conversation c ON c.agent = u"
+                                + " WHERE u.role = :role"
+                                + " GROUP BY u.id, u.nom ORDER BY u.nom",
+                        Object[].class)
+                .setParameter("close", StatutConversation.CLOSE)
+                .setParameter("role", Role.AGENT)
                 .getResultList();
     }
 }
