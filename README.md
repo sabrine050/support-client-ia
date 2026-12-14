@@ -6,8 +6,6 @@ appel d'une API d'IA avec `java.net.http`.
 
 | | |
 |---|---|
-| Binôme | **[NOM Prénom - Étudiant 1]** et **[NOM Prénom - Étudiant 2]** |
-| Groupe | **[G10 / G12 / G6]** |
 | Dépôt | `https://github.com/[compte]/support-client-ia` |
 | Rendu du code | 14 décembre 2026 |
 
