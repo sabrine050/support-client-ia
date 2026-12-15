@@ -6,21 +6,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Mes conversations</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; }
-        table { width: 100%; border-collapse: collapse; margin: 16px 0 30px; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        .ok { background: #e6f4ea; padding: 10px; margin: 10px 0; }
-        .ko { background: #fdecea; padding: 10px; margin: 10px 0; }
-        .badge { padding: 2px 8px; border-radius: 6px; }
-        .BOT { background: #e3f0fd; }
-        .EN_ATTENTE { background: #fff3cd; }
-        .PRISE_EN_CHARGE { background: #e6f4ea; }
-        .CLOSE { background: #eee; }
-    </style>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/static/style.css">
 </head>
 <body>
     <nav>
+    <a class="marque" href="${pageContext.request.contextPath}/client/conversations">Support<span>IA</span></a>
         <form method="post" action="${pageContext.request.contextPath}/deconnexion"
               style="display:inline; float:right;">
             <c:out value="${sessionScope.utilisateurNom}"/>

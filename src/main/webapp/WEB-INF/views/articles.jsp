@@ -5,20 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Articles d'aide</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; }
-        nav a { margin-right: 16px; }
-        table { width: 100%; border-collapse: collapse; margin: 16px 0 30px; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
-        .ok { background: #e6f4ea; padding: 10px; margin: 10px 0; }
-        .ko { background: #fdecea; padding: 10px; margin: 10px 0; }
-        .publie { background: #e6f4ea; padding: 2px 8px; border-radius: 6px; }
-        .brouillon { background: #eee; padding: 2px 8px; border-radius: 6px; }
-        form.inline { display: inline; }
-        label.champ { display: block; margin: 12px 0 4px; font-weight: bold; }
-        input[type=text], textarea, select { width: 100%; padding: 6px; box-sizing: border-box; }
-        .mots label { display: inline-block; margin: 4px 12px 4px 0; }
-    </style>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/static/style.css">
 </head>
 <body>
     <%@ include file="/WEB-INF/views/nav-admin.jspf" %>

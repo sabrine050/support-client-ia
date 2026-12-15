@@ -5,15 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Mots-clés</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; }
-        nav a { margin-right: 16px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        .ok { background: #e6f4ea; padding: 10px; margin: 10px 0; }
-        .ko { background: #fdecea; padding: 10px; margin: 10px 0; }
-        form.inline { display: inline; }
-    </style>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/static/style.css">
 </head>
 <body>
        <%@ include file="/WEB-INF/views/nav-admin.jspf" %>

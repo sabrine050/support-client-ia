@@ -6,10 +6,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Conversation (agent)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/static/style.css">
 </head>
 <body>
     <nav>
+        <a class="marque" href="${pageContext.request.contextPath}/agent/conversations">Support<span>IA</span></a>
         <a href="${pageContext.request.contextPath}/agent/conversations">&larr; Espace agent</a>
         <form method="post" action="${pageContext.request.contextPath}/deconnexion"
               style="display:inline; float:right;">
@@ -57,7 +59,7 @@
                     </c:choose>
                     - <c:out value="${fn:substring(m.dateEnvoi, 11, 16)}"/>
                 </small>
-                <c:out value="${m.contenu}"/>
+                <span class="texte"><c:out value="${m.contenu}"/></span>
                 <c:if test="${not empty m.sources}">
                     <div class="sources">
                         Sources :
@@ -107,7 +109,10 @@
                 var petit = document.createElement('small');
                 petit.textContent = (libelles[d.expediteur] || d.expediteur) + ' - ' + d.date.substring(11, 16);
                 div.appendChild(petit);
-                div.appendChild(document.createTextNode(d.contenu));   // texte brut : pas de XSS
+                var texte = document.createElement('span');
+                texte.className = 'texte';
+                texte.textContent = d.contenu;          // texte brut : pas de XSS
+                div.appendChild(texte);   // texte brut : pas de XSS
                 fil.appendChild(div);
                 window.scrollTo(0, document.body.scrollHeight);
             }

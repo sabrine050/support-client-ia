@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Utilisateurs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/static/style.css">
 </head>
 <body>

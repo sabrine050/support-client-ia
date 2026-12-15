@@ -5,18 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Tableau de bord</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; }
-        nav a { margin-right: 16px; }
-        .cartes { display: flex; gap: 14px; flex-wrap: wrap; margin: 16px 0; }
-        .carte { flex: 1; min-width: 170px; border: 1px solid #ccc; border-radius: 8px; padding: 14px; }
-        .carte .valeur { font-size: 28px; font-weight: bold; }
-        .carte .legende { color: #555; font-size: 13px; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0 30px; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        .barre { background: #cfe3ff; height: 16px; border-radius: 4px; }
-        h2 { margin-top: 36px; border-bottom: 2px solid #ddd; padding-bottom: 6px; }
-    </style>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/static/style.css">
 </head>
 <body>
     <%@ include file="/WEB-INF/views/nav-admin.jspf" %>

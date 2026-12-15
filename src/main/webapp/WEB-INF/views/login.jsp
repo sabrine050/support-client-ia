@@ -4,32 +4,39 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Connexion</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 380px; margin: 80px auto; }
-        label { display: block; margin: 12px 0 4px; font-weight: bold; }
-        input { width: 100%; padding: 8px; box-sizing: border-box; }
-        button { margin-top: 16px; padding: 8px 16px; }
-        .ok { background: #e6f4ea; padding: 10px; margin: 10px 0; }
-        .ko { background: #fdecea; padding: 10px; margin: 10px 0; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion - SupportIA</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/style.css">
 </head>
-<body>
-    <h1>Connexion</h1>
+<body class="auth auth-duo">
+    <section class="auth-hero">
+        <div class="marque">Support<span>IA</span></div>
+        <p class="accroche">Une réponse immédiate, un conseiller quand il le faut.</p>
+        <ul>
+            <li>Réponses instantanées à partir de notre base d'aide</li>
+            <li>Les articles sources sont toujours cités</li>
+            <li>Transfert vers un conseiller humain en un clic</li>
+        </ul>
+    </section>
 
-    <c:if test="${not empty message}"><div class="ok"><c:out value="${message}"/></div></c:if>
-    <c:if test="${not empty erreur}"><div class="ko"><c:out value="${erreur}"/></div></c:if>
+    <main class="auth-card">
+        <h1>Connexion</h1>
 
-    <form method="post" action="${pageContext.request.contextPath}/login">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required value="<c:out value='${email}'/>">
+        <c:if test="${not empty message}"><div class="ok"><c:out value="${message}"/></div></c:if>
+        <c:if test="${not empty erreur}"><div class="ko"><c:out value="${erreur}"/></div></c:if>
 
-        <label for="motDePasse">Mot de passe</label>
-        <input type="password" id="motDePasse" name="motDePasse" required>
+        <form method="post" action="${pageContext.request.contextPath}/login">
+            <label class="champ" for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="username"
+                   value="<c:out value='${email}'/>">
 
-        <button type="submit">Se connecter</button>
-    </form>
+            <label class="champ" for="motDePasse">Mot de passe</label>
+            <input type="password" id="motDePasse" name="motDePasse" required autocomplete="current-password">
 
-    <p>Pas encore de compte ? <a href="${pageContext.request.contextPath}/inscription">S'inscrire</a></p>
+            <button type="submit">Se connecter</button>
+        </form>
+
+        <p class="lien">Pas encore de compte ? <a href="${pageContext.request.contextPath}/inscription">S'inscrire</a></p>
+    </main>
 </body>
 </html>
