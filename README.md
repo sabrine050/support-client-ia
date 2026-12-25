@@ -4,10 +4,6 @@ Mini-projet **Java avancé** (Pr Hanae SBAI), sujet n°28 : *Assistant de suppor
 Technologies : **Jakarta EE** (Servlets, JSP, JPA, EJB, CDI, WebSocket), **WildFly**, **MySQL**, **Java 17+**,
 appel d'une API d'IA avec `java.net.http`.
 
-| | |
-|---|---|
-| Dépôt | `https://github.com/[compte]/support-client-ia` |
-| Rendu du code | 14 décembre 2026 |
 
 ---
 
