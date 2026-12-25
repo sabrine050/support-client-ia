@@ -1,6 +1,6 @@
 # Assistant de support client avec IA
 
-Mini-projet **Java avancé** (Pr Hanae SBAI), sujet n°28 : *Assistant de support client avec IA*.
+Mini-projet **Java avancé** : *Assistant de support client avec IA*.
 Technologies : **Jakarta EE** (Servlets, JSP, JPA, EJB, CDI, WebSocket), **WildFly**, **MySQL**, **Java 17+**,
 appel d'une API d'IA avec `java.net.http`.
 
