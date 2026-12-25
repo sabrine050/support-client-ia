@@ -119,7 +119,7 @@ Script de création : [`sql/schema.sql`](sql/schema.sql).
 ### 4.1 Récupérer le code
 
 ```powershell
-git clone https://github.com/[compte]/support-client-ia.git
+git clone https://github.com/sabrine050/support-client-ia.git
 cd support-client-ia
 mvn clean package
 ```
@@ -341,23 +341,6 @@ Dépôt Git sur **`main`** (pas de branches ni de pull requests). Règles : `git
 petits commits avec un message explicite ; jamais de code qui ne compile pas (`mvn clean package` en `BUILD SUCCESS` avant chaque push) ;
 fichiers partagés annoncés à l'autre (`pom.xml`, `persistence.xml`, `README.md`, `jboss-web.xml`, entités partagées) ;
 relecture croisée après chaque gros commit.
-
-### Répartition du travail
-
-> **À COMPLÉTER : cette section doit refléter l'historique Git (`git shortlog -sn`).**
-
-| Partie | Réalisé par |
-|---|---|
-| Conception (cas d'utilisation, classes, séquences, architecture) | [à compléter] |
-| Articles, mots-clés, catégories, utilisateurs (CRUD) | [à compléter] |
-| Authentification, BCrypt, filtre de sécurité, pages d'erreur | [à compléter] |
-| Chatbot (`ChatbotService`, package `ai`, recherche) | [à compléter] |
-| Écran client, bouton « Parler à un agent », notation | [à compléter] |
-| Espace agent, WebSocket (serveur et client) | [à compléter] |
-| Statistiques et tableau de bord | [à compléter] |
-| Script SQL et données de démonstration | [à compléter] |
-| Tests JUnit | [à compléter] |
-| README, présentation, relecture croisée | [à compléter] |
 
 ---
 
